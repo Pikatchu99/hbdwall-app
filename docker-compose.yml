@@ -59,6 +59,7 @@ services:
       VAPID_MAILTO: ${VAPID_MAILTO}
       CRON_SECRET: ${CRON_SECRET}
       ADMIN_API_SECRET: ${ADMIN_API_SECRET}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
       PORT: 8741
       HOSTNAME: "0.0.0.0"
     ports:

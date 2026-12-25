@@ -3,7 +3,7 @@ self.addEventListener('push', event => {
   event.waitUntil(
     self.registration.showNotification(data.title ?? 'hbdwall', {
       body: data.body,
-      icon: '/vecteezy_tiktok-logo-icon_21495942.png',
+      icon: '/icon-192.png',
       data: { url: data.url },
     })
   )

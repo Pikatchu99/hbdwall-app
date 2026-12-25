@@ -19,6 +19,7 @@ model User {
   code      String   @default("")
   isAdmin      Boolean  @default(false)
   wantsFeature  Boolean  @default(false)
+  remindersOptOut Boolean @default(false) // rappels par email uniquement
   authProvider      String   @default("pin")
   image             String?
   email             String?  @unique
@@ -26,6 +27,7 @@ model User {
   instagramHandle   String?
   walls             Wall[]
   pushSubscriptions PushSubscription[]
+  reminderLogs      ReminderLog[]
   accounts          Account[]
   sessions          Session[]
   createdAt         DateTime @default(now())
@@ -182,4 +184,16 @@ model RenderJob {
 
   @@index([wallId, status, createdAt])
   @@index([status, createdAt])
+}
+
+// Un rappel d'anniversaire déjà envoyé. La contrainte unique empêche les doublons.
+model ReminderLog {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind      String   // j7 | j3 | j0
+  birthday  String   // AAAA-MM-JJ
+  createdAt DateTime @default(now())
+
+  @@unique([userId, kind, birthday])
 }

@@ -126,6 +126,7 @@ jobs:
 
             CRON_SECRET=${{ secrets.CRON_SECRET }}
             ADMIN_API_SECRET=${{ secrets.ADMIN_API_SECRET }}
+            RESEND_API_KEY=${{ secrets.RESEND_API_KEY }}
 
             APP_TAG=${{ github.sha }}
             ENVEOF
