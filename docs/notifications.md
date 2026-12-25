@@ -13,9 +13,14 @@ Le service worker est dans `public/sw.js`. Il gère la réception des événemen
 ### 1. Anniversaire (cron)
 **Route :** `app/api/cron/birthday/route.ts`
 
-Déclenché automatiquement chaque jour. Envoie :
-- La veille : "Ton anniversaire c'est demain"
-- Le jour J : "C'est ton anniversaire"
+Déclenché automatiquement chaque jour à 8 h UTC (`lib/reminders.ts`, textes dans `lib/reminderMessages.ts`). Envoie :
+- J-7 : partager son mur
+- J-3 : seulement si le mur est vide
+- Jour J : texte différent selon que le mur a des messages ou non
+
+Les rappels partent aussi par email si `RESEND_API_KEY` est défini (avec lien de désinscription, `User.remindersOptOut`) ; sinon, notifications push seulement.
+
+`ReminderLog` empêche les doublons. `?dry=1` compte les rappels du jour sans rien envoyer.
 
 Protégé par un header `x-cron-secret`.
 

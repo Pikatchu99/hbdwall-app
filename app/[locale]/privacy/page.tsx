@@ -46,6 +46,7 @@ const CONTENT = {
         { strong: 'Exécution du service', rest: ' — Créer et gérer votre compte, afficher votre wall, permettre aux contributeurs de laisser un message.' },
         { strong: 'Intérêt légitime', rest: ' — Prévenir les abus et le spam (limitation du débit par IP).' },
         { strong: 'Consentement', rest: ' — Notifications push (vous pouvez les refuser ou les désactiver à tout moment dans les paramètres).' },
+        { strong: 'Intérêt légitime', rest: ' — Rappels par email avant et le jour de l\'anniversaire (désinscription possible dans chaque email).' },
         { strong: 'Mesure d\'audience', rest: " — Statistiques anonymes via Umami. Aucune donnée personnelle n'est transmise à un tiers." },
       ],
     },
@@ -54,6 +55,7 @@ const CONTENT = {
       intro: 'Nous faisons appel aux prestataires suivants pour faire fonctionner le service :',
       items: [
         { strong: 'Cloudflare R2', rest: ' (Cloudflare Inc., États-Unis) — Stockage des photos uploadées sur les walls. Cloudflare est soumis aux clauses contractuelles types de la Commission européenne.' },
+        { strong: 'Resend', rest: ' (États-Unis) — Envoi des rappels par email.' },
         { strong: 'Umami Analytics', rest: " — Hébergé en dehors des infrastructures des GAFAM. Aucune donnée ne quitte l'UE." },
       ],
     },
@@ -125,6 +127,7 @@ const CONTENT = {
         { strong: 'Service execution', rest: ' — Create and manage your account, display your wall, allow contributors to leave messages.' },
         { strong: 'Legitimate interest', rest: ' — Prevent abuse and spam (IP-based rate limiting).' },
         { strong: 'Consent', rest: ' — Push notifications (you can decline or disable them at any time in settings).' },
+        { strong: 'Legitimate interest', rest: ' — Email reminders before and on the birthday (you can unsubscribe from any email).' },
         { strong: 'Audience measurement', rest: ' — Anonymous statistics via Umami. No personal data is shared with third parties.' },
       ],
     },
@@ -133,6 +136,7 @@ const CONTENT = {
       intro: 'We use the following providers to operate the service:',
       items: [
         { strong: 'Cloudflare R2', rest: ' (Cloudflare Inc., United States) — Storage of photos uploaded to walls. Cloudflare is subject to the European Commission\'s standard contractual clauses.' },
+        { strong: 'Resend', rest: ' (United States) — Sending email reminders.' },
         { strong: 'Umami Analytics', rest: ' — Self-hosted outside of GAFAM infrastructure. No data leaves the EU.' },
       ],
     },

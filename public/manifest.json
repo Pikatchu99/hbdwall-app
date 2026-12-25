@@ -1,6 +1,6 @@
 {
-  "name": "BirthdayWall",
-  "short_name": "BirthdayWall",
+  "name": "hbdwall",
+  "short_name": "hbdwall",
   "description": "Crée une page pour ton anniversaire.",
   "start_url": "/",
   "display": "standalone",
