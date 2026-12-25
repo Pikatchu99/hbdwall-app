@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
 import { uploadToR2, InvalidFileError } from '@/lib/r2'
 import { getSession } from '@/lib/session'
-import webpush from '@/lib/webpush'
+import webpush, { handlePushError } from '@/lib/webpush'
 import { getCurrentEdition } from '@/lib/edition'
 
 export async function GET(
@@ -91,8 +91,8 @@ export async function POST(
           { endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } },
           payload
         )
-      } catch {
-        await prisma.pushSubscription.delete({ where: { id: sub.id } })
+      } catch (error) {
+        await handlePushError(sub.id, error)
       }
     }
   }

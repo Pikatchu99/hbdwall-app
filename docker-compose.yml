@@ -57,6 +57,8 @@ services:
       VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY}
       VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY}
       VAPID_MAILTO: ${VAPID_MAILTO}
+      CRON_SECRET: ${CRON_SECRET}
+      ADMIN_API_SECRET: ${ADMIN_API_SECRET}
       PORT: 8741
       HOSTNAME: "0.0.0.0"
     ports:
@@ -90,6 +92,7 @@ services:
       R2_PUBLIC_URL: ${R2_PUBLIC_URL}
     networks:
       - internal
+      - web
 
   cron:
     image: alpine:3.19
@@ -101,6 +104,7 @@ services:
     entrypoint: ["sh", "-c", "apk add --no-cache curl && echo '0 8 * * * curl -s -X POST http://app:8741/api/cron/birthday -H \"x-cron-secret: $CRON_SECRET\"' | crontab - && crond -f -d 8"]
     networks:
       - internal
+      - web
 
   backup:
     image: alpine:3.19
@@ -112,12 +116,13 @@ services:
       AWS_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID}
       AWS_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY}
       R2_ACCOUNT_ID: ${R2_ACCOUNT_ID}
-      R2_BUCKET_NAME: ${R2_BUCKET_NAME}
+      R2_BACKUP_BUCKET_NAME: ${R2_BACKUP_BUCKET_NAME}
     volumes:
       - ./scripts/backup.sh:/backup.sh:ro
     networks:
       - internal
-    entrypoint: ["sh", "-c", "apk add --no-cache postgresql16-client aws-cli && chmod +x /backup.sh && echo '0 3 * * * /backup.sh >> /proc/1/fd/1 2>&1' | crontab - && crond -f -d 8"]
+      - web
+    entrypoint: ["sh", "-c", "apk add --no-cache postgresql16-client aws-cli && echo '0 3 * * * sh /backup.sh >> /proc/1/fd/1 2>&1' | crontab - && crond -f -d 8"]
 
 volumes:
   pgdata:
@@ -125,4 +130,5 @@ volumes:
 networks:
   internal:
     internal: true
+  # Accès internet sortant. Ne jamais y brancher postgres.
   web:

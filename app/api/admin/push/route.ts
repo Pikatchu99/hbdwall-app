@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getSession } from '@/lib/session'
 import { prisma } from '@/lib/db'
-import webpush from '@/lib/webpush'
+import webpush, { handlePushError } from '@/lib/webpush'
 
 export async function POST(req: NextRequest) {
   const session = await getSession()
@@ -31,9 +31,9 @@ export async function POST(req: NextRequest) {
         JSON.stringify({ title, body, url })
       )
       sent++
-    } catch {
+    } catch (error) {
       failed++
-      await prisma.pushSubscription.delete({ where: { id: sub.id } })
+      await handlePushError(sub.id, error)
     }
   }
 

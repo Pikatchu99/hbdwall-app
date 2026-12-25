@@ -63,7 +63,7 @@ Chaque envoi crée une entrée dans `NotificationLog`.
 
 ## Nettoyage des abonnements invalides
 
-Dans tous les endroits où `webpush.sendNotification` est appelé, un échec entraîne la suppression automatique de l'abonnement en base (`prisma.pushSubscription.delete`). Cela couvre les tokens expirés ou révoqués par l'utilisateur.
+Dans tous les endroits où `webpush.sendNotification` est appelé, `handlePushError` (`lib/webpush.ts`) supprime l'abonnement en base uniquement si le service push répond 404 ou 410 (abonnement expiré ou révoqué). Les autres erreurs (réseau, clé VAPID, quota, panne) sont journalisées et l'abonnement est conservé.
 
 ## Modèle NotificationLog
 
