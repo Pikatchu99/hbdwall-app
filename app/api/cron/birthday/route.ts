@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
-import webpush from '@/lib/webpush'
+import webpush, { handlePushError } from '@/lib/webpush'
 
 async function sendToSubs(subs: { id: string; endpoint: string; p256dh: string; auth: string }[], payload: object) {
   let sent = 0
@@ -11,8 +11,8 @@ async function sendToSubs(subs: { id: string; endpoint: string; p256dh: string; 
         JSON.stringify(payload)
       )
       sent++
-    } catch {
-      await prisma.pushSubscription.delete({ where: { id: sub.id } })
+    } catch (error) {
+      await handlePushError(sub.id, error)
     }
   }
   return sent
@@ -20,7 +20,7 @@ async function sendToSubs(subs: { id: string; endpoint: string; p256dh: string; 
 
 export async function POST(req: NextRequest) {
   const secret = req.headers.get('x-cron-secret')
-  if (secret !== process.env.CRON_SECRET) {
+  if (!process.env.CRON_SECRET || secret !== process.env.CRON_SECRET) {
     return NextResponse.json({ error: 'Non autorisé' }, { status: 401 })
   }
 
@@ -35,7 +35,7 @@ export async function POST(req: NextRequest) {
   const tomorrowDay = tomorrow.getDate()
 
   const walls = await prisma.wall.findMany({
-    where: { user: { pushSubscriptions: { some: {} } } },
+    where: { isBirthday: true, user: { pushSubscriptions: { some: {} } } },
     include: {
       user: { include: { pushSubscriptions: true } },
     },
